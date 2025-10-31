@@ -7,11 +7,14 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
@@ -23,6 +26,7 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -52,6 +56,7 @@ fun FormRegistrasi(modifier: Modifier = Modifier) {
     var umur by remember { mutableStateOf("") }
     var jenisKelamin by remember { mutableStateOf("") }
     var setuju by remember { mutableStateOf(false) }
+    var showDialog by remember { mutableStateOf(false) }
 
     val genderOptions = listOf("Laki-laki", "Perempuan")
 
@@ -309,6 +314,34 @@ fun FormRegistrasi(modifier: Modifier = Modifier) {
                     color = Color.LightGray
                 )
             }
+        }
+
+        if (showDialog) {
+            AlertDialog(
+                onDismissRequest = { showDialog = false },
+                confirmButton = {
+                    TextButton(onClick = { showDialog = false }) {
+                        Text("Tutup", color = Color.White)
+                    }
+                },
+                title = {
+                    Text("Data Berhasil Dikirim", color = Color.White)
+                },
+                text = {
+                    Column {
+                        Text("Berikut data yang Anda masukkan:", color = Color.White)
+                        Spacer(Modifier.height(8.dp))
+                        Text("Nama: $nama", color = Color.LightGray)
+                        Text("Alamat: $alamat", color = Color.LightGray)
+                        Text("Tanggal Lahir: $tanggalLahir", color = Color.LightGray)
+                        Text("RT/RW: $rt/$rw", color = Color.LightGray)
+                        Text("Umur: $umur tahun", color = Color.LightGray)
+                        Text("Jenis Kelamin: $jenisKelamin", color = Color.LightGray)
+                    }
+                },
+                containerColor = Color(0xFF222222),
+                tonalElevation = 8.dp
+            )
         }
     }
 }
