@@ -3,6 +3,7 @@ package com.example.userinput
 import android.app.DatePickerDialog
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -66,13 +67,13 @@ fun FormRegistrasi(modifier: Modifier = Modifier) {
     val day = calendar.get(Calendar.DAY_OF_MONTH)
     val context = LocalContext.current
 
-    val datePickerDialog = DatePickerDialog(
-        context,
-        { _, selectedYear, selectedMonth, selectedDay ->
-            tanggalLahir = "$selectedDay/${selectedMonth + 1}/$selectedYear"
-        },
-        year, month, day
-    )
+    val openDatePicker = {
+        DatePickerDialog(
+            context,
+            { _, y, m, d -> tanggalLahir = "$d/${m + 1}/$y" },
+            year, month, day
+        ).show()
+    }
 
     val semuaTerisi = nama.isNotEmpty() &&
             alamat.isNotEmpty() &&
@@ -160,6 +161,14 @@ fun FormRegistrasi(modifier: Modifier = Modifier) {
                         onValueChange = {},
                         label = { Text("Tanggal Lahir", color = Color.White) },
                         readOnly = true,
+                        enabled = false,
+                        interactionSource = remember { MutableInteractionSource() },
+                        modifier = Modifier
+                            .weight(1.2f)
+                            .clickable(
+                                interactionSource = remember { MutableInteractionSource() },
+                                indication = null
+                            ) { openDatePicker() },
                         colors = TextFieldDefaults.colors(
                             focusedIndicatorColor = Color.White,
                             unfocusedIndicatorColor = Color.Gray,
@@ -168,10 +177,7 @@ fun FormRegistrasi(modifier: Modifier = Modifier) {
                             cursorColor = Color.White,
                             focusedLabelColor = Color.White,
                             unfocusedLabelColor = Color.LightGray
-                        ),
-                        modifier = Modifier
-                            .weight(1.2f)
-                            .clickable { datePickerDialog.show() }
+                        )
                     )
 
                     OutlinedTextField(
@@ -182,10 +188,7 @@ fun FormRegistrasi(modifier: Modifier = Modifier) {
                             focusedIndicatorColor = Color.White,
                             unfocusedIndicatorColor = Color.Gray,
                             focusedTextColor = Color.White,
-                            unfocusedTextColor = Color.White,
-                            cursorColor = Color.White,
-                            focusedLabelColor = Color.White,
-                            unfocusedLabelColor = Color.LightGray
+                            unfocusedTextColor = Color.White
                         ),
                         modifier = Modifier.weight(0.6f)
                     )
@@ -198,10 +201,7 @@ fun FormRegistrasi(modifier: Modifier = Modifier) {
                             focusedIndicatorColor = Color.White,
                             unfocusedIndicatorColor = Color.Gray,
                             focusedTextColor = Color.White,
-                            unfocusedTextColor = Color.White,
-                            cursorColor = Color.White,
-                            focusedLabelColor = Color.White,
-                            unfocusedLabelColor = Color.LightGray
+                            unfocusedTextColor = Color.White
                         ),
                         modifier = Modifier.weight(0.6f)
                     )
