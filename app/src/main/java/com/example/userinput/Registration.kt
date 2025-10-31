@@ -1,12 +1,20 @@
 package com.example.userinput
 
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.core.content.pm.ShortcutInfoCompat
 import java.util.Calendar
 
 @Composable
@@ -45,6 +53,21 @@ fun FormRegistrasi(modifier: Modifier = Modifier) {
             jenisKelamin.isNotEmpty() &&
             setuju
 
+    Box(modifier = modifier.fillMaxSize()) {
+        Image(
+            painter = painterResource(id = R.drawable.background),
+            contentDescription = null,
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.Crop,
+            alpha = 0.85f
+        )
 
+        Surface(
+            color = Color(0xAA000000),
+            modifier = Modifier.fillMaxSize()
+        ) {
+
+        }
+    }
 
 }
