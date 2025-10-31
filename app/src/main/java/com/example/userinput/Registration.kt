@@ -11,6 +11,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -28,6 +31,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -283,8 +287,28 @@ fun FormRegistrasi(modifier: Modifier = Modifier) {
                         color = Color.White
                     )
                 }
+
+                Button(
+                    onClick = { showDialog = true },
+                    enabled = semuaTerisi,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = if (semuaTerisi) Color.White else Color.DarkGray,
+                        contentColor = if (semuaTerisi) Color.Black else Color.LightGray
+                    ),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = dimensionResource(R.dimen.padding_small))
+                        .clip(RoundedCornerShape(12.dp))
+                ) {
+                    Text("Submit", fontWeight = FontWeight.Bold)
+                }
+
+                HorizontalDivider(
+                    modifier = Modifier.padding(top = dimensionResource(R.dimen.padding_medium)),
+                    thickness = dimensionResource(R.dimen.divider_tipis),
+                    color = Color.LightGray
+                )
             }
         }
     }
-
 }
