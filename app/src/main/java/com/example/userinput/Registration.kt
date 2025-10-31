@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -256,6 +258,31 @@ fun FormRegistrasi(modifier: Modifier = Modifier) {
                     }
                 }
 
+                HorizontalDivider(
+                    modifier = Modifier.padding(vertical = dimensionResource(R.dimen.padding_small)),
+                    thickness = dimensionResource(R.dimen.divider_tipis),
+                    color = Color.Gray
+                )
+
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .padding(top = 8.dp)
+                        .fillMaxWidth()
+                ) {
+                    Checkbox(
+                        checked = setuju,
+                        onCheckedChange = { setuju = it },
+                        colors = CheckboxDefaults.colors(
+                            checkedColor = Color.White,
+                            uncheckedColor = Color.Gray
+                        )
+                    )
+                    Text(
+                        "Saya setuju dengan semua syarat dan ketentuan yang berlaku",
+                        color = Color.White
+                    )
+                }
             }
         }
     }
