@@ -36,5 +36,15 @@ fun FormRegistrasi(modifier: Modifier = Modifier) {
         year, month, day
     )
 
+    val semuaTerisi = nama.isNotEmpty() &&
+            alamat.isNotEmpty() &&
+            tanggalLahir.isNotEmpty() &&
+            rt.isNotEmpty() &&
+            rw.isNotEmpty() &&
+            umur.isNotEmpty() &&
+            jenisKelamin.isNotEmpty() &&
+            setuju
+
+
 
 }
