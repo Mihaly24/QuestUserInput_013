@@ -6,6 +6,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import java.util.Calendar
 
 @Composable
 fun FormRegistrasi(modifier: Modifier = Modifier) {
@@ -19,4 +21,20 @@ fun FormRegistrasi(modifier: Modifier = Modifier) {
     var setuju by remember { mutableStateOf(false) }
 
     val genderOptions = listOf("Laki-laki", "Perempuan")
+
+    val calendar = Calendar.getInstance()
+    val year = calendar.get(Calendar.YEAR)
+    val month = calendar.get(Calendar.MONTH)
+    val day = calendar.get(Calendar.DAY_OF_MONTH)
+    val context = LocalContext.current
+
+    val datePickerDialog = DatePickerDialog(
+        context,
+        { _, selectedYear, selectedMonth, selectedDay ->
+            tanggalLahir = "$selectedDay/${selectedMonth + 1}/$selectedYear"
+        },
+        year, month, day
+    )
+
+
 }
