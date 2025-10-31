@@ -10,9 +10,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextFieldDefaults
@@ -210,6 +213,49 @@ fun FormRegistrasi(modifier: Modifier = Modifier) {
                         .fillMaxWidth()
                         .padding(top = 8.dp)
                 )
+
+                HorizontalDivider(
+                    modifier = Modifier.padding(vertical = dimensionResource(R.dimen.padding_small)),
+                    thickness = dimensionResource(R.dimen.divider_tipis),
+                    color = Color.Gray
+                )
+
+                Text(
+                    text = "Jenis Kelamin",
+                    color = Color.White,
+                    modifier = Modifier
+                        .align(Alignment.Start)
+                        .padding(bottom = 4.dp)
+                )
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 8.dp)
+                ) {
+                    genderOptions.forEach { gender ->
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier
+                                .selectable(
+                                    selected = jenisKelamin == gender,
+                                    onClick = { jenisKelamin = gender }
+                                )
+                                .padding(end = 16.dp)
+                        ) {
+                            RadioButton(
+                                selected = jenisKelamin == gender,
+                                onClick = { jenisKelamin = gender },
+                                colors = RadioButtonDefaults.colors(
+                                    selectedColor = Color.White,
+                                    unselectedColor = Color.Gray
+                                )
+                            )
+                            Text(gender, color = Color.White)
+                        }
+                    }
+                }
+
             }
         }
     }
