@@ -2,9 +2,11 @@ package com.example.userinput
 
 import android.app.DatePickerDialog
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -133,6 +135,63 @@ fun FormRegistrasi(modifier: Modifier = Modifier) {
                         .padding(top = 8.dp)
                 )
 
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 8.dp)
+                ) {
+                    OutlinedTextField(
+                        value = tanggalLahir,
+                        onValueChange = {},
+                        label = { Text("Tanggal Lahir", color = Color.White) },
+                        readOnly = true,
+                        colors = TextFieldDefaults.colors(
+                            focusedIndicatorColor = Color.White,
+                            unfocusedIndicatorColor = Color.Gray,
+                            focusedTextColor = Color.White,
+                            unfocusedTextColor = Color.White,
+                            cursorColor = Color.White,
+                            focusedLabelColor = Color.White,
+                            unfocusedLabelColor = Color.LightGray
+                        ),
+                        modifier = Modifier
+                            .weight(1.2f)
+                            .clickable { datePickerDialog.show() }
+                    )
+
+                    OutlinedTextField(
+                        value = rt,
+                        onValueChange = { rt = it },
+                        label = { Text("RT", color = Color.White) },
+                        colors = TextFieldDefaults.colors(
+                            focusedIndicatorColor = Color.White,
+                            unfocusedIndicatorColor = Color.Gray,
+                            focusedTextColor = Color.White,
+                            unfocusedTextColor = Color.White,
+                            cursorColor = Color.White,
+                            focusedLabelColor = Color.White,
+                            unfocusedLabelColor = Color.LightGray
+                        ),
+                        modifier = Modifier.weight(0.6f)
+                    )
+
+                    OutlinedTextField(
+                        value = rw,
+                        onValueChange = { rw = it },
+                        label = { Text("RW", color = Color.White) },
+                        colors = TextFieldDefaults.colors(
+                            focusedIndicatorColor = Color.White,
+                            unfocusedIndicatorColor = Color.Gray,
+                            focusedTextColor = Color.White,
+                            unfocusedTextColor = Color.White,
+                            cursorColor = Color.White,
+                            focusedLabelColor = Color.White,
+                            unfocusedLabelColor = Color.LightGray
+                        ),
+                        modifier = Modifier.weight(0.6f)
+                    )
+                }
             }
         }
     }
