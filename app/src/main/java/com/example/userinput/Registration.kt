@@ -192,6 +192,24 @@ fun FormRegistrasi(modifier: Modifier = Modifier) {
                         modifier = Modifier.weight(0.6f)
                     )
                 }
+
+                OutlinedTextField(
+                    value = umur,
+                    onValueChange = { umur = it },
+                    label = { Text("Umur", color = Color.White) },
+                    colors = TextFieldDefaults.colors(
+                        focusedIndicatorColor = Color.White,
+                        unfocusedIndicatorColor = Color.Gray,
+                        focusedTextColor = Color.White,
+                        unfocusedTextColor = Color.White,
+                        cursorColor = Color.White,
+                        focusedLabelColor = Color.White,
+                        unfocusedLabelColor = Color.LightGray
+                    ),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 8.dp)
+                )
             }
         }
     }
